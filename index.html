@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pause Box</title>
+<meta name="description" content="Pause Box — lock your phone away and keep your focus. Concept by Aljazi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F1724; --card: #162133; --line: #34445C; --text: #F8FAFC;
+    --muted: #94A3B8; --mint: #5EEAD4; --amber: #F5B544; --dark: #0F1724;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0A101A; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--text); display: flex; justify-content: center; }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; }
+
+  .app { width: 100%; max-width: 430px; min-height: 100%; background: var(--bg); display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 48px 24px 12px; }
+  h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; }
+  .pill { background: #12302D; color: var(--mint); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+  main { flex: 1; padding: 8px 24px 24px; overflow-y: auto; }
+  .screen { display: none; flex-direction: column; gap: 16px; }
+  .screen.active { display: flex; }
+
+  .card { background: var(--card); border-radius: 20px; padding: 20px; }
+  .center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 28px 20px; }
+  .icon { width: 64px; height: 64px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+  .muted { color: var(--muted); font-size: 15px; margin: 0; line-height: 1.5; }
+  .label { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 1px; }
+  .big { font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1; margin: 4px 0; }
+
+  .btn { width: 100%; height: 54px; border: none; border-radius: 14px; background: var(--mint); color: var(--dark); font-size: 16px; font-weight: 700; }
+  .ghost { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 14px; background: transparent; color: var(--muted); font-size: 14px; }
+  .linkcard { width: 100%; border: none; text-align: left; color: var(--text); display: flex; justify-content: space-between; align-items: center; }
+
+  .stepper { display: flex; align-items: center; justify-content: space-between; }
+  .round { width: 52px; height: 52px; border: none; border-radius: 16px; background: var(--line); color: var(--text); font-size: 26px; }
+  .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .chip { height: 44px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--text); font-weight: 600; font-size: 15px; }
+  .chip.on { border-color: var(--amber); background: #3A2E14; color: var(--amber); }
+
+  .add { display: flex; gap: 10px; }
+  .add input { flex: 1; height: 48px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 0 14px; font-size: 15px; }
+  .add button { height: 48px; padding: 0 18px; border: none; border-radius: 14px; background: var(--mint); color: var(--dark); font-weight: 700; font-size: 15px; }
+  .task { width: 100%; border: none; display: flex; align-items: center; gap: 12px; text-align: left; color: var(--text); font-size: 16px; min-height: 56px; }
+  .box { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #64748B; }
+  .task.done .box { background: var(--mint); border-color: var(--mint); }
+  .task.done span { color: #64748B; text-decoration: line-through; }
+
+  nav { display: flex; gap: 6px; border-top: 1px solid #22304A; background: #0C1320; padding: 8px 12px calc(16px + env(safe-area-inset-bottom)); position: sticky; bottom: 0; }
+  nav button { flex: 1; height: 48px; border: none; border-radius: 12px; background: transparent; color: var(--muted); font-weight: 600; font-size: 14px; }
+  nav button.on { background: #1E2A3D; color: var(--mint); }
+
+  footer { text-align: center; color: #64748B; font-size: 12px; padding: 0 0 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1 id="title">Pause Box</h1>
+    <div class="pill">● Box connected</div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="screen active" id="home">
+      <div class="card center">
+        <div class="icon" id="icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F1724" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path id="shackle" d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+        </div>
+        <p class="muted" id="status">Unlocked</p>
+        <div class="big" id="bigTime">45 min</div>
+        <p class="muted" id="hint">Ready when you are</p>
+        <button class="btn" id="startBtn" style="margin-top:10px">Start focus</button>
+        <button class="ghost" id="endBtn" style="margin-top:10px; display:none">End session (demo)</button>
+      </div>
+      <button class="card linkcard" id="tasksCard">
+        <div><div class="label">TODAY'S TASKS</div><div style="font-size:17px;font-weight:600;margin-top:4px" id="taskCount"></div></div>
+        <span aria-hidden="true" style="color:var(--muted);font-size:20px">›</span>
+      </button>
+    </section>
+
+    <!-- TIMER -->
+    <section class="screen" id="timer">
+      <p class="muted">How long should the box stay locked?</p>
+      <div class="card stepper">
+        <button class="round" id="minus" aria-label="5 minutes less">−</button>
+        <div style="text-align:center"><div class="big" style="color:var(--amber)" id="minutes">45</div><p class="muted">minutes</p></div>
+        <button class="round" id="plus" aria-label="5 minutes more">+</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="muted">Put your phone in the box, then tap Lock. It opens by itself when time is up.</p>
+      <button class="btn" id="lockBtn">Lock the box</button>
+    </section>
+
+    <!-- TASKS -->
+    <section class="screen" id="tasks">
+      <p class="muted">These show on the box screen.</p>
+      <form class="add" id="addForm">
+        <label for="newTask" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">New task</label>
+        <input id="newTask" placeholder="Add a task" autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+      <div id="taskList" style="display:flex;flex-direction:column;gap:12px"></div>
+    </section>
+  </main>
+
+  <footer>Pause Box · concept by Aljazi</footer>
+
+  <nav>
+    <button data-tab="home" class="on">Home</button>
+    <button data-tab="timer">Timer</button>
+    <button data-tab="tasks">Tasks</button>
+  </nav>
+</div>
+
+<script>
+  // ---------- State ----------
+  const state = {
+    tab: 'home', minutes: 45, locked: false, left: 0,
+    tasks: [
+      { id: 1, text: 'Study chapter 4', done: true },
+      { id: 2, text: 'Finish lab report', done: false },
+      { id: 3, text: 'Practice Swift', done: false }
+    ]
+  };
+  let timer = null;
+  const $ = (id) => document.getElementById(id);
+  const titles = { home: 'Pause Box', timer: 'Focus timer', tasks: 'My tasks' };
+  const fmt = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+
+  // ---------- Render ----------
+  function render() {
+    $('title').textContent = titles[state.tab];
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === state.tab));
+    document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === state.tab));
+
+    // Home
+    $('icon').style.background = state.locked ? 'var(--mint)' : 'var(--amber)';
+    $('shackle').setAttribute('d', state.locked ? 'M8 11V7a4 4 0 0 1 8 0v4' : 'M8 11V7a4 4 0 0 1 7.5-2');
+    $('status').textContent = state.locked ? 'Locked — phone is in the box' : 'Unlocked';
+    $('bigTime').textContent = state.locked ? fmt(state.left) : state.minutes + ' min';
+    $('hint').textContent = state.locked ? 'until the box opens' : 'Ready when you are';
+    $('startBtn').style.display = state.locked ? 'none' : 'block';
+    $('endBtn').style.display = state.locked ? 'block' : 'none';
+    const done = state.tasks.filter((t) => t.done).length;
+    $('taskCount').textContent = done + ' of ' + state.tasks.length + ' done';
+
+    // Timer
+    $('minutes').textContent = state.minutes;
+    $('chips').innerHTML = '';
+    [15, 25, 45, 60].forEach((m) => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (state.minutes === m ? ' on' : '');
+      b.textContent = m + 'm';
+      b.onclick = () => { state.minutes = m; render(); };
+      $('chips').appendChild(b);
+    });
+
+    // Tasks
+    $('taskList').innerHTML = '';
+    state.tasks.forEach((t) => {
+      const b = document.createElement('button');
+      b.className = 'card task' + (t.done ? ' done' : '');
+      const box = document.createElement('div'); box.className = 'box';
+      const span = document.createElement('span'); span.textContent = t.text;
+      b.append(box, span);
+      b.onclick = () => { t.done = !t.done; render(); };
+      $('taskList').appendChild(b);
+    });
+  }
+
+  // ---------- Actions ----------
+  function go(tab) { state.tab = tab; render(); }
+
+  function lockBox() {
+    state.locked = true; state.left = state.minutes * 60; state.tab = 'home';
+    clearInterval(timer);
+    timer = setInterval(() => {
+      state.left -= 1;
+      if (state.left <= 0) { clearInterval(timer); state.locked = false; state.left = 0; }
+      render();
+    }, 1000);
+    render();
+  }
+
+  function endSession() { clearInterval(timer); state.locked = false; state.left = 0; render(); }
+
+  document.querySelectorAll('nav button').forEach((b) => (b.onclick = () => go(b.dataset.tab)));
+  $('startBtn').onclick = () => go('timer');
+  $('endBtn').onclick = endSession;
+  $('tasksCard').onclick = () => go('tasks');
+  $('minus').onclick = () => { state.minutes = Math.max(5, state.minutes - 5); render(); };
+  $('plus').onclick = () => { state.minutes = Math.min(180, state.minutes + 5); render(); };
+  $('lockBtn').onclick = lockBox;
+  $('addForm').onsubmit = (e) => {
+    e.preventDefault();
+    const text = $('newTask').value.trim();
+    if (!text) return;
+    state.tasks.push({ id: Date.now(), text, done: false });
+    $('newTask').value = '';
+    render();
+  };
+
+  render();
+</script>
+</body>
+</html>
