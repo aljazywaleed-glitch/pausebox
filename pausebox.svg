@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 52 330 202" role="img" aria-label="Pause Box device illustration">
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A3A52"/>
+      <stop offset="1" stop-color="#1D2A3D"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#18243A"/>
+      <stop offset="1" stop-color="#121C2D"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5EEAD4" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#5EEAD4" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <!-- shadow -->
+  <ellipse cx="170" cy="236" rx="140" ry="14" fill="#000" opacity="0.25"/>
+
+  <!-- side face -->
+  <path d="M290 92 L330 64 L330 190 L290 222 Z" fill="url(#side)" stroke="#3B4D67" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- front face -->
+  <rect x="30" y="92" width="260" height="130" rx="14" fill="url(#front)" stroke="#3B4D67" stroke-width="2"/>
+
+  <!-- top (glass lid) -->
+  <path d="M30 92 L72 64 L330 64 L290 92 Z" fill="#1A2638" stroke="#3B4D67" stroke-width="2" stroke-linejoin="round"/>
+  <!-- phone lying inside, seen through the lid -->
+  <path d="M120 86 L140 70 L232 70 L212 86 Z" fill="#0B111B" stroke="#4B5D78" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M30 92 L72 64 L330 64 L290 92 Z" fill="url(#glass)"/>
+  <path d="M90 82 L104 72" stroke="#E6FFFA" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- screen with tasks -->
+  <rect x="50" y="110" width="150" height="92" rx="10" fill="#0B111B" stroke="#3B4D67" stroke-width="2"/>
+  <text x="62" y="128" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#94A3B8" letter-spacing="1">TODAY</text>
+  <rect x="62" y="138" width="9" height="9" rx="2" fill="#5EEAD4"/>
+  <rect x="78" y="140" width="80" height="5" rx="2.5" fill="#475569"/>
+  <rect x="62" y="155" width="9" height="9" rx="2" fill="none" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="78" y="157" width="96" height="5" rx="2.5" fill="#CBD5E1"/>
+  <rect x="62" y="172" width="9" height="9" rx="2" fill="none" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="78" y="174" width="70" height="5" rx="2.5" fill="#CBD5E1"/>
+  <text x="62" y="195" font-family="Inter, Arial, sans-serif" font-size="9" fill="#F5B544">45:00 left</text>
+
+  <!-- lock indicator -->
+  <circle cx="246" cy="126" r="16" fill="#12302D" stroke="#5EEAD4" stroke-width="2"/>
+  <rect x="239" y="125" width="14" height="10" rx="2" fill="#5EEAD4"/>
+  <path d="M242 125 V121 a4 4 0 0 1 8 0 V125" fill="none" stroke="#5EEAD4" stroke-width="2"/>
+
+  <!-- buttons -->
+  <rect x="222" y="158" width="22" height="22" rx="6" fill="#34445C"/>
+  <text x="233" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#F8FAFC">−</text>
+  <rect x="250" y="158" width="22" height="22" rx="6" fill="#34445C"/>
+  <text x="261" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#F8FAFC">+</text>
+  <rect x="222" y="186" width="50" height="16" rx="6" fill="#5EEAD4"/>
+  <text x="247" y="197.5" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#0F1724">START</text>
+</svg>

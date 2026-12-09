@@ -56,18 +56,29 @@
   nav button.on { background: #1E2A3D; color: var(--mint); }
 
   footer { text-align: center; color: #64748B; font-size: 12px; padding: 0 0 12px; }
+  .hero { padding: 16px 16px 20px; text-align: center; }
+  .hero img { width: 100%; max-width: 320px; display: block; margin: 0 auto 8px; }
+  .textbtn { background: none; border: none; color: var(--mint); font-size: 14px; font-weight: 600; padding: 10px; }
+  .overlay { position: fixed; inset: 0; background: rgba(5, 9, 15, 0.8); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 10; }
+  .overlay.show { display: flex; }
+  .done-card { background: var(--card); border-radius: 24px; padding: 32px 24px; max-width: 340px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 10px; }
 </style>
 </head>
 <body>
 <div class="app">
   <header>
     <h1 id="title">Pause Box</h1>
-    <div class="pill">● Box connected</div>
+    <div class="pill">Demo mode</div>
   </header>
 
   <main>
     <!-- HOME -->
     <section class="screen active" id="home">
+      <div class="card hero">
+        <img src="pausebox.svg" alt="Pause Box: a box that locks your phone inside, with a small screen showing your daily tasks">
+        <div style="font-weight:600;font-size:17px">Lock your phone away. Keep your focus.</div>
+        <p class="muted" style="font-size:14px;margin-top:4px">Pause Box is a smart box I designed. This app controls it.</p>
+      </div>
       <div class="card center">
         <div class="icon" id="icon">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F1724" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path id="shackle" d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
@@ -95,6 +106,7 @@
       <div class="chips" id="chips"></div>
       <p class="muted">Put your phone in the box, then tap Lock. It opens by itself when time is up.</p>
       <button class="btn" id="lockBtn">Lock the box</button>
+      <button class="textbtn" id="demoBtn">Try a 10-second demo</button>
     </section>
 
     <!-- TASKS -->
@@ -118,6 +130,15 @@
   </nav>
 </div>
 
+<div class="overlay" id="doneOverlay" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="done-card">
+    <div style="font-size:44px" aria-hidden="true">🎉</div>
+    <div id="doneTitle" style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700">Great job!</div>
+    <p class="muted">Focus session complete. The box is open — you earned a break.</p>
+    <button class="btn" id="doneBtn" style="margin-top:8px">Back home</button>
+  </div>
+</div>
+
 <script>
   // ---------- State ----------
   const state = {
@@ -128,6 +149,14 @@
       { id: 3, text: 'Practice Swift', done: false }
     ]
   };
+  // Load saved tasks and time (kept in this browser)
+  try {
+    const saved = JSON.parse(localStorage.getItem('pausebox') || 'null');
+    if (saved) { state.tasks = saved.tasks || state.tasks; state.minutes = saved.minutes || state.minutes; }
+  } catch (e) {}
+  function save() {
+    try { localStorage.setItem('pausebox', JSON.stringify({ tasks: state.tasks, minutes: state.minutes })); } catch (e) {}
+  }
   let timer = null;
   const $ = (id) => document.getElementById(id);
   const titles = { home: 'Pause Box', timer: 'Focus timer', tasks: 'My tasks' };
@@ -135,6 +164,7 @@
 
   // ---------- Render ----------
   function render() {
+    save();
     $('title').textContent = titles[state.tab];
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === state.tab));
     document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === state.tab));
@@ -177,12 +207,15 @@
   // ---------- Actions ----------
   function go(tab) { state.tab = tab; render(); }
 
-  function lockBox() {
-    state.locked = true; state.left = state.minutes * 60; state.tab = 'home';
+  function lockBox(seconds) {
+    state.locked = true; state.left = seconds || state.minutes * 60; state.tab = 'home';
     clearInterval(timer);
     timer = setInterval(() => {
       state.left -= 1;
-      if (state.left <= 0) { clearInterval(timer); state.locked = false; state.left = 0; }
+      if (state.left <= 0) {
+        clearInterval(timer); state.locked = false; state.left = 0;
+        $('doneOverlay').classList.add('show');
+      }
       render();
     }, 1000);
     render();
@@ -196,7 +229,9 @@
   $('tasksCard').onclick = () => go('tasks');
   $('minus').onclick = () => { state.minutes = Math.max(5, state.minutes - 5); render(); };
   $('plus').onclick = () => { state.minutes = Math.min(180, state.minutes + 5); render(); };
-  $('lockBtn').onclick = lockBox;
+  $('lockBtn').onclick = () => lockBox();
+  $('demoBtn').onclick = () => lockBox(10);
+  $('doneBtn').onclick = () => { $('doneOverlay').classList.remove('show'); go('home'); };
   $('addForm').onsubmit = (e) => {
     e.preventDefault();
     const text = $('newTask').value.trim();
